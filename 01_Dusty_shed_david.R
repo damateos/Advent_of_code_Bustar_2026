@@ -6,3 +6,4 @@ df <- readLines("private/01_input") |>
   mutate(value = as.integer(value))
 
 df |> count(value) |> arrange(desc(n)) |> head(3) |> summarise(prod(value))
+df |> count(value) |> arrange(n) |> head(3) |> summarise(prod(value))

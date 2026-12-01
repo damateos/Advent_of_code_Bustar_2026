@@ -10,3 +10,6 @@ recs = np.rec.fromarrays([values, count], names="value,count")
 
 order = np.argsort(recs["count"])[::-1] 
 np.prod(recs[order[:3]]["value"])
+
+order = np.argsort(recs["count"])
+np.prod(recs[order[:3]]["value"])
