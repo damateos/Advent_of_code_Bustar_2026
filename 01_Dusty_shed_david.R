@@ -1,9 +1,22 @@
 library(tibble)
 library(dplyr)
-# df <- readLines("input/01_input") |> 
-df <- readLines("private/01_input") |> 
+
+dusty_shed <- function(file, n_items = 3, tramo = "first") {
+  df <- readLines(file) |> 
   as_tibble() |> 
   mutate(value = as.integer(value))
 
-df |> count(value) |> arrange(desc(n)) |> head(3) |> summarise(prod(value))
-df |> count(value) |> arrange(n) |> head(3) |> summarise(prod(value))
+  if (tramo == "first") {
+    result <- df |> count(value) |> arrange(desc(n)) |> head(n_items) |> summarise(prod(value)) |> 
+      pull()
+
+  }
+  
+  if (tramo == "last") {
+    result <- df |> count(value) |> arrange(n) |> head(n_items) |> summarise(prod(value))  |> 
+      pull()
+  }
+
+  result
+}
+

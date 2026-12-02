@@ -1,15 +1,14 @@
 import numpy as np
 import pandas as pd
 
-data = np.loadtxt("input/01_input", dtype=int)
-data = np.loadtxt("private/01_input", dtype=int)
+def dusty_shed(file: str, n_items: int = 3, desc: bool = True) -> int:
+    order_direction = 1 if desc else -1
+    data = np.loadtxt(file, dtype=int)
 
-values, count = np.unique(data, return_counts=True)
+    values, count = np.unique(data, return_counts=True)
+    recs = np.rec.fromarrays([values, count], names="value,count")
 
-recs = np.rec.fromarrays([values, count], names="value,count")
-
-order = np.argsort(recs["count"])[::-1] 
-np.prod(recs[order[:3]]["value"])
-
-order = np.argsort(recs["count"])
-np.prod(recs[order[:3]]["value"])
+        
+    order = np.argsort(recs["count"])[::order_direction] 
+    result = np.prod(recs[order[:n_items]]["value"])
+    return result
